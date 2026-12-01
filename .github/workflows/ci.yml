@@ -24,7 +24,7 @@ jobs:
       DEEPSEEK_BASE_URL: https://api.deepseek.com
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
       - run: uv sync --locked
       - run: |
           uv run python -m pytest \
@@ -46,7 +46,7 @@ jobs:
       DEEPSEEK_BASE_URL: https://api.deepseek.com
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
       - run: uv sync --locked
       # Both scanners used to be `uv run <tool> ... || echo "<tool> done"`.
       # bandit is not in the dependency lock, so `uv run bandit` exits 2 with
@@ -80,7 +80,7 @@ jobs:
       DEEPSEEK_BASE_URL: https://api.deepseek.com
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
       - run: uv sync --locked
       - run: uv build
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
