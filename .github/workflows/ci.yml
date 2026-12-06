@@ -15,6 +15,7 @@ permissions:
   contents: read
 jobs:
   test:
+    timeout-minutes: 30
     runs-on: ubuntu-latest
     env:
       # agent/server.py:134 refuses to import without a key that starts with "sk-",
@@ -40,6 +41,7 @@ jobs:
           path: junit.xml
 
   security:
+    timeout-minutes: 30
     runs-on: ubuntu-latest
     env:
       DEEPSEEK_API_KEY: sk-ci-placeholder
@@ -68,6 +70,7 @@ jobs:
         run: uvx pip-audit --progress-spinner=off
 
   build:
+    timeout-minutes: 30
     needs: [test, security]
     runs-on: ubuntu-latest
     # uv build fails in this repository: setuptools.build_meta cannot produce the
@@ -89,6 +92,7 @@ jobs:
           path: dist/
 
   secret-scan:
+    timeout-minutes: 30
     # Full history: a key leaked in an old commit is still a live key. The CLI is
     # used rather than gitleaks-action, which needs GITHUB_TOKEN to scan pull
     # requests and so turns every Dependabot PR red for an unrelated reason --
