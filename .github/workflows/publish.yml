@@ -7,12 +7,13 @@ permissions:
   contents: read
 jobs:
   build-publish:
+    timeout-minutes: 30
     runs-on: ubuntu-latest
     environment: pypi
     permissions:
       id-token: write
     steps:
-      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v5
         with:
           python-version: "3.11"
@@ -27,4 +28,4 @@ jobs:
           fi
       - name: Publish (trusted publishing)
         if: ${{ github.event_name == 'release' && hashFiles('pyproject.toml', 'setup.py', 'setup.cfg') != '' }}
-        uses: pypa/gh-action-pypi-publish@2442bad8f54b06a326f3030ef5e6a7a674118557 # release/v1
+        uses: pypa/gh-action-pypi-publish@291acab77c1c711c0667da4695ad2f428dcf00f3 # release/v1

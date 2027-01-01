@@ -15,6 +15,7 @@ permissions:
   contents: read
 jobs:
   test:
+    timeout-minutes: 30
     runs-on: ubuntu-latest
     env:
       # agent/server.py:134 refuses to import without a key that starts with "sk-",
@@ -23,8 +24,8 @@ jobs:
       DEEPSEEK_API_KEY: sk-ci-placeholder
       DEEPSEEK_BASE_URL: https://api.deepseek.com
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
       - run: uv sync --locked
       - run: |
           uv run python -m pytest \
@@ -33,20 +34,22 @@ jobs:
             --ignore=eval_harness \
             --tb=short -v \
             --junitxml=junit.xml
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
+          retention-days: 30
           name: test-results
           path: junit.xml
 
   security:
+    timeout-minutes: 30
     runs-on: ubuntu-latest
     env:
       DEEPSEEK_API_KEY: sk-ci-placeholder
       DEEPSEEK_BASE_URL: https://api.deepseek.com
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
       - run: uv sync --locked
       # Both scanners used to be `uv run <tool> ... || echo "<tool> done"`.
       # bandit is not in the dependency lock, so `uv run bandit` exits 2 with
@@ -68,6 +71,7 @@ jobs:
         run: uvx pip-audit --progress-spinner=off
 
   build:
+    timeout-minutes: 30
     needs: [test, security]
     runs-on: ubuntu-latest
     # uv build fails in this repository: setuptools.build_meta cannot produce the
@@ -79,16 +83,18 @@ jobs:
       DEEPSEEK_API_KEY: sk-ci-placeholder
       DEEPSEEK_BASE_URL: https://api.deepseek.com
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-      - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
       - run: uv sync --locked
       - run: uv build
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
+          retention-days: 30
           name: dist
           path: dist/
 
   secret-scan:
+    timeout-minutes: 30
     # Full history: a key leaked in an old commit is still a live key. The CLI is
     # used rather than gitleaks-action, which needs GITHUB_TOKEN to scan pull
     # requests and so turns every Dependabot PR red for an unrelated reason --
@@ -96,7 +102,7 @@ jobs:
     # take effect until the branch is regenerated. Pinned, not latest.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
       - name: gitleaks (full history)
