@@ -1,0 +1,10 @@
+name: python-floor
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  floor:
+    uses: aidless/.github/.github/workflows/python-floor.yml@main
