@@ -1,12 +1,25 @@
 version: 2
 updates:
   - package-ecosystem: "pip"
+    groups:
+      pip-routine:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
     directory: "/"
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 5
   - package-ecosystem: "github-actions"
+    groups:
+      codeql-suite:
+        applies-to: version-updates
+        patterns: ["github/codeql-action", "github/codeql-action/*"]
+      github-actions-routine:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
     directory: "/"
     schedule:
-      interval: "monthly"
+      interval: "weekly"
     open-pull-requests-limit: 5
